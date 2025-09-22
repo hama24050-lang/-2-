@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浜田高校オープンスクール</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mochiy+Pop+P+One&display=swap');
+        
+        body {
+            font-family: 'Kosugi Maru', sans-serif;
+            background-color: #f0f9ff;
+        }
+
+        .container {
+            max-width: 960px;
+        }
+
+        .title-font {
+            font-family: 'Mochiy Pop P One', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            background-color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px -3px rgba(0, 0, 0, 0.15), 0 6px 8px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .button {
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .section-title {
+            position: relative;
+            font-family: 'Mochiy Pop P One', sans-serif;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background-color: #38bdf8;
+            border-radius: 2px;
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            text-align: center;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-sky-50 text-gray-800">
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- タイトルセクション -->
+        <div class="text-center mb-12">
+            <h1 class="text-6xl md:text-7xl lg:text-8xl title-font text-sky-500 leading-tight">
+                みんなきてね！
+            </h1>
+            <p class="mt-8 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+                こんにちは！浜田高校に興味をもってくれてありがとう！<br>
+                「高校ってどんなところだろう？」「どんな勉強をするのかな？」<br>
+                そんなワクワク、ドキドキをぜーんぶ、浜田高校で体験してみませんか？<br>
+                私たちの学校は、新しいことに挑戦したい君をいつでも歓迎します。<br>
+                オープンキャンパスで、先輩や先生と話して、浜田高校の楽しさを体感しよう！
+            </p>
+        </div>
+
+        <!-- イラストとボタン -->
+        <div class="text-center mb-16">
+            <a href="#details" class="button inline-block bg-sky-500 text-white font-bold py-4 px-10 rounded-full shadow-lg hover:bg-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-300">
+                オープンスクールの詳細はこちら！
+            </a>
+        </div>
+
+        <!-- 体験授業セクション -->
+        <div id="details" class="card rounded-3xl p-6 md:p-10 mb-12">
+            <h2 class="section-title text-3xl md:text-4xl font-bold text-center mb-12">
+                わくわく体験授業！
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 text-center">
+                <!-- 教科カード -->
+                <div class="bg-yellow-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="国語">
+                    <span class="text-4xl mb-2">📖</span>
+                    <p class="font-bold text-lg">国語</p>
+                    <p class="text-xs mt-1 text-gray-600">物語の世界を旅したり、言葉の楽しさを再発見しよう！</p>
+                </div>
+                <div class="bg-green-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="地理">
+                    <span class="text-4xl mb-2">🗺️</span>
+                    <p class="font-bold text-lg">地理</p>
+                    <p class="text-xs mt-1 text-gray-600">地図や写真から世界の「今」を読み解く冒険に出発！</p>
+                </div>
+                <div class="bg-red-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="数学">
+                    <span class="text-4xl mb-2">🧮</span>
+                    <p class="font-bold text-lg">数学</p>
+                    <p class="text-xs mt-1 text-gray-600">パズルを解くみたいに、数字のふしぎを楽しく学ぼう！</p>
+                </div>
+                <div class="bg-purple-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="物理">
+                    <span class="text-4xl mb-2">⚛️</span>
+                    <p class="font-bold text-lg">物理</p>
+                    <p class="text-xs mt-1 text-gray-600">身の回りの「なんで？」を実験で解き明かそう！</p>
+                </div>
+                <div class="bg-orange-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="化学">
+                    <span class="text-4xl mb-2">🧪</span>
+                    <p class="font-bold text-lg">化学</p>
+                    <p class="text-xs mt-1 text-gray-600">色が変わったり、モコモコ膨らんだり、ワクワクの実験が待ってるよ！</p>
+                </div>
+                <div class="bg-cyan-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="生物">
+                    <span class="text-4xl mb-2">🧬</span>
+                    <p class="font-bold text-lg">生物</p>
+                    <p class="text-xs mt-1 text-gray-600">ミクロの世界をのぞいて、生き物の驚くべきしくみを知ろう！</p>
+                </div>
+                <div class="bg-blue-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="英語">
+                    <span class="text-4xl mb-2">🗣️</span>
+                    <p class="font-bold text-lg">英語</p>
+                    <p class="text-xs mt-1 text-gray-600">楽しく話せるコツを学んで、世界の人とつながってみよう！</p>
+                </div>
+                <div class="bg-pink-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="美術">
+                    <span class="text-4xl mb-2">🎨</span>
+                    <p class="font-bold text-lg">美術</p>
+                    <p class="text-xs mt-1 text-gray-600">自由に絵を描いたり、モノづくりをしたり、想像力を広げよう！</p>
+                </div>
+                <div class="bg-lime-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="情報">
+                    <span class="text-4xl mb-2">💻</span>
+                    <p class="font-bold text-lg">情報</p>
+                    <p class="text-xs mt-1 text-gray-600">プログラミングの第一歩！ゲームやアプリの動くしくみを体験！</p>
+                </div>
+                <div class="bg-rose-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="家庭科">
+                    <span class="text-4xl mb-2">🍳</span>
+                    <p class="font-bold text-lg">家庭科</p>
+                    <p class="text-xs mt-1 text-gray-600">かんたん＆かわいいスイーツづくりに挑戦！将来の役に立つかも？</p>
+                </div>
+                <div class="bg-sky-100 p-4 rounded-xl shadow-md card cursor-pointer" data-category="subject" data-name="体育">
+                    <span class="text-4xl mb-2">🏀</span>
+                    <p class="font-bold text-lg">体育</p>
+                    <p class="text-xs mt-1 text-gray-600">スポーツや体を動かす楽しさを、みんなで一緒に体験しよう！</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 部活動体験セクション -->
+        <div class="card rounded-3xl p-6 md:p-10 mb-12">
+            <h2 class="section-title text-3xl md:text-4xl font-bold text-center mb-12">
+                部活動体験で汗を流そう！
+            </h2>
+            <div class="text-center mb-8">
+                <button id="sportsButton" class="button bg-blue-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-blue-600 mr-4">運動部</button>
+                <button id="cultureButton" class="button bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-full shadow-lg hover:bg-gray-400">文化部</button>
+            </div>
+            
+            <div id="sportsClubs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 text-center">
+                <!-- 運動部カード -->
+                <div class="bg-green-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="硬式野球部">
+                    <span class="text-4xl mb-2">⚾</span>
+                    <p class="font-bold text-lg">硬式野球部</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="軟式野球部">
+                    <span class="text-4xl mb-2">🥎</span>
+                    <p class="font-bold text-lg">軟式野球部</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="サッカー部">
+                    <span class="text-4xl mb-2">⚽</span>
+                    <p class="font-bold text-lg">サッカー部</p>
+                </div>
+                <div class="bg-pink-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="男子・女子バレーボール部">
+                    <span class="text-4xl mb-2">🏐</span>
+                    <p class="font-bold text-lg">バレーボール部</p>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="男子・女子バスケットボール部">
+                    <span class="text-4xl mb-2">🏀</span>
+                    <p class="font-bold text-lg">バスケットボール部</p>
+                </div>
+                <div class="bg-lime-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="男子・女子ソフトテニス部">
+                    <span class="text-4xl mb-2">🎾</span>
+                    <p class="font-bold text-lg">ソフトテニス部</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="卓球部">
+                    <span class="text-4xl mb-2">🏓</span>
+                    <p class="font-bold text-lg">卓球部</p>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="体操部">
+                    <span class="text-4xl mb-2">🤸</span>
+                    <p class="font-bold text-lg">体操部</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="男子・女子テニス部">
+                    <span class="text-4xl mb-2">🎾</span>
+                    <p class="font-bold text-lg">テニス部</p>
+                </div>
+                <div class="bg-yellow-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="陸上競技部">
+                    <span class="text-4xl mb-2">🏃</span>
+                    <p class="font-bold text-lg">陸上競技部</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="柔道部">
+                    <span class="text-4xl mb-2">🥋</span>
+                    <p class="font-bold text-lg">柔道部</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="剣道部">
+                    <span class="text-4xl mb-2">⚔️</span>
+                    <p class="font-bold text-lg">剣道部</p>
+                </div>
+                <div class="bg-stone-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="弓道部">
+                    <span class="text-4xl mb-2">🏹</span>
+                    <p class="font-bold text-lg">弓道部</p>
+                </div>
+                <div class="bg-cyan-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="水泳部">
+                    <span class="text-4xl mb-2">🏊</span>
+                    <p class="font-bold text-lg">水泳部</p>
+                </div>
+            </div>
+
+            <div id="cultureClubs" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 text-center">
+                <!-- 文化部カード -->
+                <div class="bg-zinc-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="写真部">
+                    <span class="text-4xl mb-2">📸</span>
+                    <p class="font-bold text-lg">写真部</p>
+                </div>
+                <div class="bg-sky-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="自然科学部">
+                    <span class="text-4xl mb-2">🧪</span>
+                    <p class="font-bold text-lg">自然科学部</p>
+                </div>
+                <div class="bg-rose-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="書道部">
+                    <span class="text-4xl mb-2">🖌️</span>
+                    <p class="font-bold text-lg">書道部</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="礼法部">
+                    <span class="text-4xl mb-2">🍵</span>
+                    <p class="font-bold text-lg">礼法部</p>
+                </div>
+                <div class="bg-pink-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="美術部">
+                    <span class="text-4xl mb-2">🎨</span>
+                    <p class="font-bold text-lg">美術部</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="合唱部">
+                    <span class="text-4xl mb-2">🎶</span>
+                    <p class="font-bold text-lg">合唱部</p>
+                </div>
+                <div class="bg-cyan-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="吹奏楽部">
+                    <span class="text-4xl mb-2">🎷</span>
+                    <p class="font-bold text-lg">吹奏楽部</p>
+                </div>
+                <div class="bg-lime-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="ESS部">
+                    <span class="text-4xl mb-2">🗣️</span>
+                    <p class="font-bold text-lg">ESS部</p>
+                </div>
+                <div class="bg-yellow-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="文芸・読書部">
+                    <span class="text-4xl mb-2">📚</span>
+                    <p class="font-bold text-lg">文芸・読書部</p>
+                </div>
+                <div class="bg-rose-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="放送部">
+                    <span class="text-4xl mb-2">🎤</span>
+                    <p class="font-bold text-lg">放送部</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-xl shadow-md card cursor-pointer" data-category="club" data-name="生活科学部">
+                    <span class="text-4xl mb-2">👩‍🍳</span>
+                    <p class="font-bold text-lg">生活科学部</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Gemini APIを活用した新機能セクション -->
+        <div class="card rounded-3xl p-6 md:p-10 mb-12">
+            <h2 class="section-title text-3xl md:text-4xl font-bold text-center mb-12">
+                浜高が叶える、君の夢！✨
+            </h2>
+            <div class="space-y-8">
+                <!-- 質問コーナー -->
+                <div class="p-6 rounded-xl shadow-md bg-purple-50 card">
+                    <h3 class="font-bold text-2xl mb-4">高校生活の質問コーナー ✨</h3>
+                    <p class="mb-4 text-gray-700">高校生活の不安や疑問を何でも聞いてみてね！先輩や先生が優しく答えてくれるよ。</p>
+                    <div class="flex flex-col space-y-4">
+                        <textarea id="questionInput" class="w-full p-3 rounded-lg border-2 border-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none" rows="3" placeholder="例：テスト勉強って大変？部活と両立できるかな？"></textarea>
+                        <button id="askButton" class="button bg-purple-500 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-purple-600">
+                            質問する
+                        </button>
+                        <div id="loadingIndicator" class="text-center text-purple-500 hidden">
+                            <svg class="animate-spin h-5 w-5 mx-auto text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
+                        <div id="answerArea" class="mt-4 p-4 rounded-lg bg-purple-100 text-gray-800 text-sm hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- ボイスメッセージ -->
+                <div class="p-6 rounded-xl shadow-md bg-sky-50 card text-center">
+                    <h3 class="font-bold text-2xl mb-4">先生からのメッセージを聴こう！✨</h3>
+                    <p class="mb-4 text-gray-700">君の高校生活のスタートを応援するメッセージを、先生が読み上げてくれるよ！</p>
+                    <button id="playAudioButton" class="button bg-sky-500 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-sky-600">
+                        ボイスメッセージを再生
+                    </button>
+                    <div id="audioLoadingIndicator" class="text-center text-sky-500 hidden mt-4">
+                         <svg class="animate-spin h-5 w-5 mx-auto text-sky-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </div>
+                    <audio id="audioPlayer" class="mt-4 hidden" controls></audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタムアラートモーダル -->
+    <div id="alertModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <p id="alertMessage" class="mb-4 text-gray-700"></p>
+            <button id="closeAlertButton" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-full hover:bg-gray-300">
+                OK
+            </button>
+        </div>
+    </div>
+    
+    <!-- 詳細モーダル -->
+    <div id="detailModal" class="modal-overlay hidden">
+        <div class="modal-content p-8 rounded-2xl max-w-lg mx-auto transform scale-95 md:scale-100 transition-transform duration-300">
+            <h3 id="detailTitle" class="text-3xl font-bold mb-4 text-sky-600"></h3>
+            <div id="detailImage" class="mb-4 rounded-xl overflow-hidden"></div>
+            <p id="detailDescription" class="text-base text-gray-700 leading-relaxed"></p>
+            <button id="closeDetailModalButton" class="mt-6 bg-sky-500 text-white font-bold py-2 px-6 rounded-full hover:bg-sky-600 transition-colors">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const askButton = document.getElementById('askButton');
+        const questionInput = document.getElementById('questionInput');
+        const answerArea = document.getElementById('answerArea');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const playAudioButton = document.getElementById('playAudioButton');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const audioLoadingIndicator = document.getElementById('audioLoadingIndicator');
+        const alertModal = document.getElementById('alertModal');
+        const alertMessage = document.getElementById('alertMessage');
+        const closeAlertButton = document.getElementById('closeAlertButton');
+
+        // 新しく追加した要素
+        const subjectCards = document.querySelectorAll('.card[data-category="subject"]');
+        const clubCards = document.querySelectorAll('.card[data-category="club"]');
+        const sportsButton = document.getElementById('sportsButton');
+        const cultureButton = document.getElementById('cultureButton');
+        const sportsClubs = document.getElementById('sportsClubs');
+        const cultureClubs = document.getElementById('cultureClubs');
+
+        // 詳細モーダル要素
+        const detailModal = document.getElementById('detailModal');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailImage = document.getElementById('detailImage');
+        const detailDescription = document.getElementById('detailDescription');
+        const closeDetailModalButton = document.getElementById('closeDetailModalButton');
+        
+        // ローディングインジケーター
+        const imageLoadingIndicator = document.createElement('div');
+        imageLoadingIndicator.innerHTML = `<svg class="animate-spin h-8 w-8 mx-auto text-sky-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>`;
+        imageLoadingIndicator.className = 'w-full h-48 flex items-center justify-center';
+
+        const textApiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=';
+        const audioApiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=';
+        const imageApiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=';
+        
+        // 詳細データ（説明文と画像生成プロンプト）
+        const details = {
+            // 体験授業
+            "国語": {
+                description: "物語や古典の世界に飛び込んで、言葉の魔法を体験しよう！新しい発見がたくさんあって、本を読むのがもっと楽しくなるよ。自分の気持ちを上手に伝える方法も学べるから、毎日がもっと豊かになるはず！",
+                imagePrompt: "Japanese high school students studying classic Japanese literature, in a bright classroom, with traditional elements like scrolls and pens, in an anime style, 4k"
+            },
+            "地理": {
+                description: "地図や地球儀をくるくる回して、世界のいろんな国や地域を大冒険！どうして雨が降ったり、暑い場所と寒い場所があるのか、写真やデータを使って一緒に探ってみよう。まるで探検家になった気分でワクワクするよ！",
+                imagePrompt: "Japanese high school students looking at a large wall map in a geography classroom, with a compass and binoculars nearby, in an adventurous anime style, 4k"
+            },
+            "数学": {
+                description: "「数学って難しそう…」って思っている人も大丈夫！パズルを解くみたいに、数字や図形のふしぎを一緒に楽しく解き明かそう！頭の体操にもなるし、論理的に考える力がぐんぐん身につくよ。",
+                imagePrompt: "Japanese high school students brainstorming on a whiteboard filled with complex math equations and geometric shapes, with a sense of accomplishment, in a joyful anime style, 4k"
+            },
+            "物理": {
+                description: "物理は、私たちの身の回りにある「なんで？」を科学の力で解き明かす学問だよ。ボールを投げるとどうして落ちるの？電気がつく仕組みは？実験を通して、身近な不思議を楽しく体験してみよう！",
+                imagePrompt: "Japanese high school students conducting a physics experiment on electricity, with a glowing light bulb and wires, in a high-tech lab, in an anime style, 4k"
+            },
+            "化学": {
+                description: "化学は、まるで魔法みたい！色が変わったり、モコモコ膨らんだりする不思議な実験がたくさんあるよ。物質がどうやって変わるのか、そのヒミツを一緒に探って、科学の面白さを肌で感じてみよう！",
+                imagePrompt: "Japanese high school students doing a chemistry experiment with a test tube containing a colorful liquid, bubbling and changing colors, in a vibrant anime style, 4k"
+            },
+            "生物": {
+                description: "生物は、私たちの体や、身の回りの動植物のヒミツに迫る学問だよ。小さな細胞やDNAから、大きな動物や植物まで、命の不思議なしくみをのぞいてみよう。きっと新しい発見があるはず！",
+                imagePrompt: "Japanese high school students using a microscope to look at a magnified cell, with DNA strands and biological diagrams in the background, in an anime style, 4k"
+            },
+            "英語": {
+                description: "英語って聞くだけでもワクワクするよね！ゲームや会話を通して、楽しく英語を学ぼう。外国人の先生と話してみたり、歌を歌ったり、英語が好きになるきっかけを見つけよう！",
+                imagePrompt: "Japanese high school students having a lively conversation in English, with speech bubbles and international flags, in a modern classroom, in an anime style, 4k"
+            },
+            "美術": {
+                description: "絵を描いたり、モノを作ったり、自分の「好き」を自由に表現できる時間だよ。デッサンや油絵、版画など、いろんなアートに触れて、新しい自分を発見してみない？",
+                imagePrompt: "Japanese high school students in an art club, creating a detailed sculpture with clay and various tools, in a creative and messy art studio, in an anime style, 4k"
+            },
+            "情報": {
+                description: "パソコンやスマートフォンがどうやって動いているか知ってる？プログラミングの基礎を学んで、簡単なゲームやアプリ作りに挑戦しよう！君のアイデアが形になるって、すごく楽しいよ！",
+                imagePrompt: "Japanese high school students coding a simple video game on a computer screen, with game sprites and code snippets visible, in a cool, futuristic style, 4k"
+            },
+            "家庭科": {
+                description: "お菓子作りや料理に挑戦して、おいしくてかわいいスイーツを一緒に作ろう！料理の楽しさはもちろん、将来の生活に役立つヒントもたくさん見つかるよ。",
+                imagePrompt: "Japanese high school students baking and decorating a cake with fresh strawberries and whipped cream, in a bright and cozy kitchen, in an anime style, 4k"
+            },
+            "体育": {
+                description: "体を動かすのが大好きな人も、ちょっと苦手な人も、みんなで一緒にスポーツを楽しもう！体育の時間は、仲間と協力する楽しさや、目標に向かって頑張る気持ちを学べる大切な時間だよ！",
+                imagePrompt: "Japanese high school students playing a casual, fun game of volleyball in a gymnasium, with dynamic poses and a joyful atmosphere, in an anime style, 4k"
+            },
+            // 運動部
+            "硬式野球部": {
+                description: "本物のグラウンドで、一緒にバッティングやキャッチボールを体験してみよう！先輩たちの迫力あるプレーを間近で見られるチャンス！野球の楽しさを肌で感じてみよう！",
+                imagePrompt: "A Japanese high school baseball team pitcher in a classic uniform, mid-pitch on a baseball field, with a stadium in the background, dynamic and high-energy, in an anime style, 4k"
+            },
+            "軟式野球部": {
+                description: "軟式ボールを使うから、野球をやったことがない君でも大丈夫！まずはキャッチボールから始めて、野球の基本を優しく教えてもらうよ。楽しく体を動かそう！",
+                imagePrompt: "Japanese high school students playing softball, a student is catching a soft ball with a glove, in a fun and beginner-friendly atmosphere, on a grassy field, in an anime style, 4k"
+            },
+            "サッカー部": {
+                description: "広いグラウンドでミニゲームに挑戦！みんなでパスを回したり、ゴールを決めたり、チームプレーの楽しさを味わってみよう！体を動かすのが好きな君にぴったりだよ！",
+                imagePrompt: "A Japanese high school soccer player skillfully dribbling a soccer ball past an opponent, with a clear focus on the player and ball, in an anime style, 4k"
+            },
+            "男子・女子バレーボール部": {
+                description: "スパイクやレシーブの基本練習をして、チームでボールを繋ぐ楽しさを体験しよう！仲間と声をかけ合いながら、協力してプレーする喜びを感じてみてね！",
+                imagePrompt: "A Japanese high school female volleyball player doing a powerful spike, with other players watching in a gym, in an anime style, 4k"
+            },
+            "男子・女子バスケットボール部": {
+                description: "ドリブルやシュートの基本練習を通して、バスケットボールの面白さを知るチャンスだよ！先輩たちが優しく教えてくれるから、安心して参加してね！",
+                imagePrompt: "A Japanese high school male basketball player making a perfect jump shot, with the basketball going through the hoop, in a vibrant gymnasium, in an anime style, 4k"
+            },
+            "男子・女子ソフトテニス部": {
+                description: "テニスコートで先輩とラリーしたり、ペアでゲームをしたりして、ソフトテニスの面白さを発見しよう！ラケットを振る爽快感は最高だよ！",
+                imagePrompt: "A Japanese high school soft tennis player mid-swing, hitting a tennis ball with their racket, on a clay court with a partner, in an anime style, 4k"
+            },
+            "卓球部": {
+                description: "ピンポン玉を打ち合うスピード感あふれるラリーに挑戦してみない？卓球の奥深さや、集中してプレーする楽しさを体験できるよ！",
+                imagePrompt: "Japanese high school table tennis players in a close rally, with a blurred ping pong ball showing speed, in an intense anime style, 4k"
+            },
+            "体操部": {
+                description: "ストレッチや柔軟体操、簡単なマット運動に挑戦して、体を動かす楽しさを体験しよう！体操部の活動を見学するだけでも大歓迎だよ！",
+                imagePrompt: "A Japanese high school gymnast performing a perfect handstand on a mat, with a sense of balance and grace, in an anime style, 4k"
+            },
+            "男子・女子テニス部": {
+                description: "硬式テニスでサーブやストロークの基本を学び、テニスの爽快感を味わってみよう！風を感じながら体を動かすのは気持ちいいよ！",
+                imagePrompt: "A Japanese high school tennis player serving a tennis ball on an outdoor hard court, with a strong, focused pose, in an anime style, 4k"
+            },
+            "陸上競技部": {
+                description: "専門の先生や先輩が、走り方のコツやトレーニング方法を優しく教えてくれるよ！自分の限界に挑戦して、もっと速く、もっと遠くへ！",
+                imagePrompt: "A Japanese high school track runner with a determined expression, crossing the finish line in a sprint race, with a burst of energy, in an anime style, 4k"
+            },
+            "柔道部": {
+                description: "柔道の基本である受け身や、簡単な技を安全に体験できるよ。日本の武道に触れる貴重な経験をしてみよう！",
+                imagePrompt: "Two Japanese high school judo club students bowing to each other on a tatami mat, showing respect and discipline, in an anime style, 4k"
+            },
+            "剣道部": {
+                description: "竹刀を使って、剣道の基本動作を体験しよう！「礼に始まり礼に終わる」武道の精神に触れ、集中力を高めてみない？",
+                imagePrompt: "A Japanese high school kendo club student in full protective gear, mid-swing with a 'shinai' (bamboo sword), in a dynamic pose, in an anime style, 4k"
+            },
+            "弓道部": {
+                description: "弓を引く体験を通して、弓道に求められる集中力と静寂の時間を体感してみよう。心を落ち着かせ、的に向かって矢を放つ、そんなかっこいい体験ができるよ！",
+                imagePrompt: "A Japanese high school kyudo (archery) student, with a serious and focused expression, aiming an arrow at a target, in an elegant anime style, 4k"
+            },
+            "水泳部": {
+                description: "プール施設を見学して、先輩から普段の練習や部活の雰囲気を聞いてみよう！水泳の楽しさや、部活のやりがいについて教えてもらうよ！",
+                imagePrompt: "Japanese high school students swimming freestyle in a bright indoor swimming pool, with water splashing, in an anime style, 4k"
+            },
+            // 文化部
+            "写真部": {
+                description: "カメラの基本的な使い方を教えるよ。一緒に校内を回りながら、最高の瞬間を写真に残してみない？スマホでもOK！",
+                imagePrompt: "Japanese high school photography club members taking a picture of a beautiful sunset on the school roof, with a digital camera, in an anime style, 4k"
+            },
+            "自然科学部": {
+                description: "科学実験や生物観察を通して、自然界の不思議や科学の楽しさを探究しよう！「なんで？」を「なるほど！」に変える体験ができるよ。",
+                imagePrompt: "Japanese high school science club students in lab coats, looking through a magnifying glass at a beautiful crystal, in a lab setting, in an anime style, 4k"
+            },
+            "書道部": {
+                description: "筆と墨を使って、大きな紙に自分の好きな文字を書いてみよう！書道の奥深さを体験できるし、心が落ち着く時間だよ。",
+                imagePrompt: "Japanese high school calligraphy club students using a large brush to write on a giant sheet of paper on the floor, in a calm and focused atmosphere, in an anime style, 4k"
+            },
+            "礼法部": {
+                description: "お茶のお点前や日本の伝統的な作法を体験して、美しい振る舞いを学んでみない？ちょっと背筋が伸びる、貴重な経験だよ。",
+                imagePrompt: "Japanese high school students in a tea ceremony club, holding a tea bowl and gracefully performing the tea ceremony ritual, with a tranquil atmosphere, in an anime style, 4k"
+            },
+            "美術部": {
+                description: "デッサンやいろんな画材に触れて、自由に作品を作る楽しさを体験しよう！美術室は、君の想像力を広げる素敵な場所だよ。",
+                imagePrompt: "Japanese high school art club students drawing a detailed manga character with pencils, surrounded by art books and sketches, in an anime style, 4k"
+            },
+            "合唱部": {
+                description: "音楽室で先輩たちと一緒に歌って、美しいハーモニーを奏でる喜びを体験しよう！みんなで歌うと、心が一つになるのを感じるよ。",
+                imagePrompt: "A Japanese high school chorus club performing a concert on a stage, with students singing in harmony and a spotlight on them, in an anime style, 4k"
+            },
+            "吹奏楽部": {
+                description: "楽器に触れたり、先輩たちの迫力ある演奏を間近で聴いてみよう！音楽が好きな君、ぜひ体験してね！",
+                imagePrompt: "A Japanese high school wind instrument club playing music together, with a focus on their passionate expressions and musical instruments, in an anime style, 4k"
+            },
+            "ESS部": {
+                description: "外国人の先生や先輩と英語で話したり、ゲームをしたり！英語を学ぶって楽しい！そう思える体験が待っているよ。",
+                imagePrompt: "A Japanese high school student having a fun and lively conversation in English with an international student, with a backdrop of a global map, in an anime style, 4k"
+            },
+            "文芸・読書部": {
+                description: "好きな本や作品について、みんなで語り合ってみない？物語の感想を話したり、自分で物語を作ったり、文学の世界をもっと楽しもう！",
+                imagePrompt: "Japanese high school students sitting in a cozy room filled with bookshelves, talking about a book with animated expressions, in a peaceful anime style, 4k"
+            },
+            "放送部": {
+                description: "アナウンスや番組作りを体験して、自分の声で何かを伝える楽しさを知ろう！人前で話すのがちょっと苦手でも、先輩が優しくサポートしてくれるよ。",
+                imagePrompt: "A Japanese high school student in a broadcasting club, doing an announcement with a microphone in a soundproof studio, with a friendly and confident smile, in an anime style, 4k"
+            },
+            "生活科学部": {
+                description: "おいしくてかわいいスイーツを一緒に作ってみよう！料理の楽しさを体験できるのはもちろん、将来の役に立つスキルが身につくよ。",
+                imagePrompt: "Japanese high school students making a delicious-looking stew and serving it to their friends, in a well-equipped kitchen, in a joyful anime style, 4k"
+            }
+        };
+
+        function showAlert(message) {
+            alertMessage.textContent = message;
+            alertModal.classList.remove('hidden');
+        }
+
+        closeAlertButton.addEventListener('click', () => {
+            alertModal.classList.add('hidden');
+        });
+
+        // Base64 to ArrayBuffer conversion
+        function base64ToArrayBuffer(base64) {
+            const binary_string = window.atob(base64);
+            const len = binary_string.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary_string.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // PCM to WAV conversion
+        function pcmToWav(pcm16, sampleRate) {
+            const dataLength = pcm16.length * 2;
+            const buffer = new ArrayBuffer(44 + dataLength);
+            const view = new DataView(buffer);
+            
+            // WAV header
+            let offset = 0;
+            view.setUint32(offset, 0x52494646, false); offset += 4;
+            view.setUint32(offset, 36 + dataLength, true); offset += 4;
+            view.setUint32(offset, 0x57415645, false); offset += 4;
+            view.setUint32(offset, 0x666d7420, false); offset += 4;
+            view.setUint32(offset, 16, true); offset += 4;
+            view.setUint16(offset, 1, true); offset += 2;
+            view.setUint16(offset, 1, true); offset += 2;
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            view.setUint32(offset, sampleRate * 2, true); offset += 4;
+            view.setUint16(offset, 2, true); offset += 2;
+            view.setUint16(offset, 16, true); offset += 2;
+            view.setUint32(offset, 0x64617461, false); offset += 4;
+            view.setUint32(offset, dataLength, true); offset += 4;
+
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(offset, pcm16[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        async function askQuestion() {
+            const question = questionInput.value.trim();
+            if (!question) {
+                showAlert('質問を入力してください。');
+                return;
+            }
+
+            askButton.disabled = true;
+            loadingIndicator.classList.remove('hidden');
+            answerArea.classList.add('hidden');
+            answerArea.textContent = '';
+
+            const systemPrompt = "あなたは高校の先生または優しい先輩です。中学生からの高校生活に関する質問に、親しみやすい口調で簡潔に答えてください。質問者が安心し、高校に興味を持つような返答を心がけてください。";
+
+            const payload = {
+                contents: [{ parts: [{ text: question }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(textApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || 'ごめんなさい、うまく答えられませんでした。もう一度試してください。';
+                
+                answerArea.textContent = text;
+                answerArea.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("質問の送信中にエラーが発生しました:", error);
+                answerArea.textContent = 'エラーが発生しました。もう一度試してください。';
+                answerArea.classList.remove('hidden');
+            } finally {
+                askButton.disabled = false;
+                loadingIndicator.classList.add('hidden');
+            }
+        }
+
+        async function playMessage() {
+            playAudioButton.disabled = true;
+            audioLoadingIndicator.classList.remove('hidden');
+            audioPlayer.classList.add('hidden');
+
+            const message = "ようこそ、浜田高校へ！オープンキャンパスに興味を持ってくれて、本当にありがとう。僕たちは君が来てくれるのを、心から楽しみにしているよ！この日を最高の思い出にしようね！";
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: message }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Puck" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const response = await fetch(audioApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    audioPlayer.src = audioUrl;
+                    audioPlayer.classList.remove('hidden');
+                    audioPlayer.play();
+                } else {
+                    console.error("音声データが取得できませんでした。");
+                }
+            } catch (error) {
+                console.error("音声再生中にエラーが発生しました:", error);
+                showAlert('エラーが発生しました。音声メッセージを再生できません。');
+            } finally {
+                playAudioButton.disabled = false;
+                audioLoadingIndicator.classList.add('hidden');
+            }
+        }
+
+        async function generateAndShowImage(prompt) {
+            detailImage.innerHTML = '';
+            detailImage.appendChild(imageLoadingIndicator);
+            
+            const payload = {
+                instances: {
+                    prompt: prompt
+                },
+                parameters: {
+                    "sampleCount": 1
+                }
+            };
+
+            try {
+                const response = await fetch(imageApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+                if (base64Data) {
+                    const imageUrl = `data:image/png;base64,${base64Data}`;
+                    detailImage.innerHTML = `<img src="${imageUrl}" alt="体験の様子" class="w-full h-auto object-cover rounded-xl">`;
+                } else {
+                    throw new Error("画像データが取得できませんでした。");
+                }
+            } catch (error) {
+                console.error("画像の生成中にエラーが発生しました:", error);
+                detailImage.innerHTML = `<div class="text-red-500 text-center">画像の生成に失敗しました。もう一度お試しください。</div>`;
+            }
+        }
+
+        function showDetailModal(item) {
+            const data = details[item];
+            if (data) {
+                detailTitle.textContent = item;
+                detailDescription.textContent = data.description;
+                detailModal.classList.remove('hidden');
+                generateAndShowImage(data.imagePrompt);
+            } else {
+                showAlert('この項目の詳細情報はありません。');
+            }
+        }
+
+        // 部活の切り替え
+        sportsButton.addEventListener('click', () => {
+            sportsClubs.classList.remove('hidden');
+            cultureClubs.classList.add('hidden');
+            sportsButton.classList.remove('bg-gray-300', 'text-gray-800');
+            sportsButton.classList.add('bg-blue-500', 'text-white');
+            cultureButton.classList.remove('bg-blue-500', 'text-white');
+            cultureButton.classList.add('bg-gray-300', 'text-gray-800');
+        });
+
+        cultureButton.addEventListener('click', () => {
+            cultureClubs.classList.remove('hidden');
+            sportsClubs.classList.add('hidden');
+            cultureButton.classList.remove('bg-gray-300', 'text-gray-800');
+            cultureButton.classList.add('bg-blue-500', 'text-white');
+            sportsButton.classList.remove('bg-blue-500', 'text-white');
+            sportsButton.classList.add('bg-gray-300', 'text-gray-800');
+        });
+
+        // 詳細モーダル表示
+        document.querySelectorAll('.card[data-category]').forEach(card => {
+            card.addEventListener('click', (event) => {
+                const itemName = event.currentTarget.dataset.name;
+                showDetailModal(itemName);
+            });
+        });
+
+        // モーダルを閉じる
+        closeDetailModalButton.addEventListener('click', () => {
+            detailModal.classList.add('hidden');
+        });
+
+        askButton.addEventListener('click', askQuestion);
+        playAudioButton.addEventListener('click', playMessage);
+    });
+</script>
+</body>
+</html>
